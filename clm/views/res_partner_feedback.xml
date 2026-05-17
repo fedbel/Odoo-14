@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_feedback_tree" model="ir.ui.view">
+        <field name="name">res.partner.feedback.tree</field>
+        <field name="model">res.partner.feedback</field>
+        <field name="arch" type="xml">
+            <tree string="Partner Feedback">
+                <field name="date" />
+                <field name="contract_id" />
+                <field name="average_score" />
+                <field name="user_id" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_partner_feedback_form" model="ir.ui.view">
+        <field name="name">res.partner.feedback.form</field>
+        <field name="model">res.partner.feedback</field>
+        <field name="arch" type="xml">
+            <form string="Partner Feedback">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id" required="1" invisible="1" />
+                            <field name="user_id" readonly="1" invisible="1" />
+                            <field name="date" invisible="1" />
+                            <field name="contract_id" />
+                            <field name="amendment_id" />
+                        </group>
+                        <group>
+                            <field name="average_score" readonly="1"
+                                options="{'max_value': 5, 'edit_readonly': False}" />
+                        </group>
+                    </group>
+
+                    <separator string="Evaluation Criteria" />
+                    <group>
+                        <group>
+                            <field name="reliability" />
+                            <field name="communication" />
+                        </group>
+                        <group>
+                            <field name="quality" />
+                            <field name="responsiveness" />
+                        </group>
+                    </group>
+                    <separator string="Comments" />
+                    <field name="comment" placeholder="Add detailed feedback..." />
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_partner_feedback" model="ir.actions.act_window">
+        <field name="name">Partner Feedback</field>
+        <field name="res_model">res.partner.feedback</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- <menuitem id="menu_partner_feedback_root"
+        name="Partner Feedback"
+        parent="contacts.menu_contacts"
+        action="action_partner_feedback"
+        sequence="40" /> -->
+</odoo>

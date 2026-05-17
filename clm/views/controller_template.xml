@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <template id="contract_request_approval_success_page">
+        <xpath expr="//title" position="replace">
+            <title>Success</title>
+        </xpath>
+        <div style="height: 100%; margin: 0; padding: 0; background: #EBF0F5; font-family: 'Nunito Sans', 'Helvetica Neue', sans-serif; display: flex; align-items: center; justify-content: center;">
+            <div style="background: white; padding: 60px; border-radius: 4px; box-shadow: 0 2px 3px #C8D0D8; text-align: center;">
+                <div style="border-radius: 200px; height: 200px; width: 200px; background: #F8FAF5; margin: 0 auto;">
+                    <i style="color: #9ABC66; font-size: 100px; line-height: 200px; margin-left: -15px;">✓</i>
+                </div>
+                <h1 style="color: #88B04B; font-weight: 900; font-size: 40px; margin-bottom: 10px;">Approved</h1>
+                <p style="color: #404F5E; font-size: 20px; margin: 0;">The contract request has been approved successfully.</p>
+            </div>
+        </div>
+    </template>
+
+    <template id="contract_request_rejection_success_page">
+        <xpath expr="//title" position="replace">
+            <title>Success</title>
+        </xpath>
+        <div style="height: 100%; margin: 0; padding: 0; background: #EBF0F5; font-family: 'Nunito Sans', 'Helvetica Neue', sans-serif; display: flex; align-items: center; justify-content: center;">
+            <div style="background: white; padding: 60px; border-radius: 4px; box-shadow: 0 2px 3px #C8D0D8; text-align: center;">
+                <div style="border-radius: 200px; height: 200px; width: 200px; background: #FDECEA; margin: 0 auto;">
+                    <i style="color: #C9302C; font-size: 100px; line-height: 200px; margin-left: -15px;">✘</i>
+                </div>
+                <h1 style="color: #C9302C; font-weight: 900; font-size: 40px; margin-bottom: 10px;">Rejected</h1>
+                <p style="color: #404F5E; font-size: 20px; margin: 0;">The contract request has been rejected successfully.</p>
+            </div>
+        </div>
+    </template>
+
+
+    <template id="contract_request_approve_error_template">
+        <t t-set="fonts_link" t-value="'https://fonts.googleapis.com/css?family=Montserrat:200,400,700'" />
+        <t t-set="stylesheet" t-value="'/clm/static/src/css/style.css'" />
+    
+
+        <t t-jquery="head" t-operation="append">
+            <link t-att-href="fonts_link" rel="stylesheet" />
+            <link t-att-href="stylesheet" rel="stylesheet" />
+        </t>
+        <xpath expr="//title" position="replace">
+            <title>Error</title>
+        </xpath>
+        
+        <div id="notfound">
+            <div class="notfound">
+                <div class="notfound-404">
+                    <h1>Oops!</h1>
+                    <h2>Approval went wrong.</h2>
+                </div>
+                <p>Please try again or contact support.</p>
+                <a href="/">Go To Homepage</a>
+            </div>
+        </div>
+    </template>
+
+    
+    <template id="contract_request_reject_error_template">
+        <t t-set="fonts_link" t-value="'https://fonts.googleapis.com/css?family=Montserrat:200,400,700'" />
+        <t t-set="stylesheet" t-value="'/clm/static/src/css/style.css'" />
+    
+        <t t-set="title"></t>
+
+        <t t-jquery="head" t-operation="append">
+            <link t-att-href="fonts_link" rel="stylesheet" />
+            <link t-att-href="stylesheet" rel="stylesheet" />
+        </t>
+        <xpath expr="//title" position="replace">
+            <title>Error</title>
+        </xpath>
+        
+        <div id="notfound">
+            <div class="notfound">
+                <div class="notfound-404">
+                    <h1>Oops!</h1>
+                    <h2>Rejection went wrong.</h2>
+                </div>
+                <p>Please try again or contact support.</p>
+                <a href="/">Go To Homepage</a>
+            </div>
+        </div>
+    </template>
+    
+    <template id="request_already_approved_page">
+        <t t-set="fonts_link" t-value="'https://fonts.googleapis.com/css?family=Montserrat:200,400,700'" />
+        <t t-set="stylesheet" t-value="'/clm/static/src/css/style.css'" />
+    
+        <t t-set="title"></t>
+
+        <t t-jquery="head" t-operation="append">
+            <link t-att-href="fonts_link" rel="stylesheet" />
+            <link t-att-href="stylesheet" rel="stylesheet" />
+        </t>
+        <xpath expr="//title" position="replace">
+            <title>Notice</title>
+        </xpath>
+        
+        <div id="notfound">
+            <div class="notfound">
+                <div class="notfound-404">
+                    <h1>NOTICE</h1>
+                </div>
+                <p>The request you're attempting to modify has already been approved.</p>
+                <a href="/">Go To Homepage</a>
+            </div>
+        </div>
+    </template>
+    
+    <template id="request_already_rejected_page">
+        <t t-set="fonts_link" t-value="'https://fonts.googleapis.com/css?family=Montserrat:200,400,700'" />
+        <t t-set="stylesheet" t-value="'/clm/static/src/css/style.css'" />
+    
+        <t t-set="title"></t>
+
+        <t t-jquery="head" t-operation="append">
+            <link t-att-href="fonts_link" rel="stylesheet" />
+            <link t-att-href="stylesheet" rel="stylesheet" />
+        </t>
+        <xpath expr="//title" position="replace">
+            <title>Notice</title>
+        </xpath>
+        
+        <div id="notfound">
+            <div class="notfound">
+                <div class="notfound-404">
+                    <h1>NOTICE</h1>
+                </div>
+                <p>The request you're attempting to modify has already been rejected.</p>
+                <a href="/">Go To Homepage</a>
+            </div>
+        </div>
+    </template>
+
+
+    <!-- amendment templates -->
+    
+    <template id="amendment_approval_success_page">
+        <xpath expr="//title" position="replace">
+            <title>Success</title>
+        </xpath>
+        <div style="height: 100%; margin: 0; padding: 0; background: #EBF0F5; font-family: 'Nunito Sans', 'Helvetica Neue', sans-serif; display: flex; align-items: center; justify-content: center;">
+            <div style="background: white; padding: 60px; border-radius: 4px; box-shadow: 0 2px 3px #C8D0D8; text-align: center;">
+                <div style="border-radius: 200px; height: 200px; width: 200px; background: #F8FAF5; margin: 0 auto;">
+                    <i style="color: #9ABC66; font-size: 100px; line-height: 200px; margin-left: -15px;">✓</i>
+                </div>
+                <h1 style="color: #88B04B; font-weight: 900; font-size: 40px; margin-bottom: 10px;">Approved</h1>
+                <p style="color: #404F5E; font-size: 20px; margin: 0;">The amendment request has been successfully approved.</p>
+            </div>
+        </div>
+    </template>
+
+
+    <template id="amendment_rejection_success_page">
+        <xpath expr="//title" position="replace">
+            <title>Success</title>
+        </xpath>
+        <div style="height: 100%; margin: 0; padding: 0; background: #EBF0F5; font-family: 'Nunito Sans', 'Helvetica Neue', sans-serif; display: flex; align-items: center; justify-content: center;">
+            <div style="background: white; padding: 60px; border-radius: 4px; box-shadow: 0 2px 3px #C8D0D8; text-align: center;">
+                <div style="border-radius: 200px; height: 200px; width: 200px; background: #FDECEA; margin: 0 auto;">
+                    <i style="color: #C9302C; font-size: 100px; line-height: 200px; margin-left: -15px;">✘</i>
+                </div>
+                <h1 style="color: #C9302C; font-weight: 900; font-size: 40px; margin-bottom: 10px;">Rejected</h1>
+                <p style="color: #404F5E; font-size: 20px; margin: 0;">The amendment request has been rejected successfully.</p>
+            </div>
+        </div>
+    </template>
+
+    <template id="amendment_request_approve_error_template">
+        <t t-set="fonts_link" t-value="'https://fonts.googleapis.com/css?family=Montserrat:200,400,700'" />
+        <t t-set="stylesheet" t-value="'/clm/static/src/css/style.css'" />
+    
+
+        <t t-jquery="head" t-operation="append">
+            <link t-att-href="fonts_link" rel="stylesheet" />
+            <link t-att-href="stylesheet" rel="stylesheet" />
+        </t>
+        <xpath expr="//title" position="replace">
+            <title>Error</title>
+        </xpath>
+        
+        <div id="notfound">
+            <div class="notfound">
+                <div class="notfound-404">
+                    <h1>Oops!</h1>
+                    <h2>Approval went wrong.</h2>
+                </div>
+                <p>Please try again or contact support.</p>
+                <a href="/">Go To Homepage</a>
+            </div>
+        </div>
+    </template>
+
+    
+    <template id="amendment_request_reject_error_template">
+        <t t-set="fonts_link" t-value="'https://fonts.googleapis.com/css?family=Montserrat:200,400,700'" />
+        <t t-set="stylesheet" t-value="'/clm/static/src/css/style.css'" />
+    
+        <t t-set="title"></t>
+
+        <t t-jquery="head" t-operation="append">
+            <link t-att-href="fonts_link" rel="stylesheet" />
+            <link t-att-href="stylesheet" rel="stylesheet" />
+        </t>
+        <xpath expr="//title" position="replace">
+            <title>Error</title>
+        </xpath>
+        
+        <div id="notfound">
+            <div class="notfound">
+                <div class="notfound-404">
+                    <h1>Oops!</h1>
+                    <h2>Rejection went wrong.</h2>
+                </div>
+                <p>Please try again or contact support.</p>
+                <a href="/">Go To Homepage</a>
+            </div>
+        </div>
+    </template> 
+
+    <!-- Access denied -->
+    <template id="access_denied_page">
+        <t t-set="fonts_link" t-value="'https://fonts.googleapis.com/css?family=Montserrat:200,400,700'" />
+        <t t-set="stylesheet" t-value="'/clm/static/src/css/style.css'" />
+    
+        <t t-set="title"></t>
+
+        <t t-jquery="head" t-operation="append">
+            <link t-att-href="fonts_link" rel="stylesheet" />
+            <link t-att-href="stylesheet" rel="stylesheet" />
+        </t>
+        <xpath expr="//title" position="replace">
+            <title>Access Denied</title>
+        </xpath>
+        
+        <div id="notfound">
+            <div class="notfound">
+                <div class="notfound-404">
+                    <h1>OOPS!</h1>
+                </div>
+                <p>Access Denied <br/> Contact your administrator to request access if necessary.</p>
+                <a href="/">Go To Homepage</a>
+            </div>
+        </div>
+    </template>
+    
+    <!-- Validation error -->
+    <template id="validation_error_page">
+        <t t-set="fonts_link" t-value="'https://fonts.googleapis.com/css?family=Montserrat:200,400,700'" />
+        <t t-set="stylesheet" t-value="'/clm/static/src/css/style.css'" />
+    
+        <t t-set="title"></t>
+
+        <t t-jquery="head" t-operation="append">
+            <link t-att-href="fonts_link" rel="stylesheet" />
+            <link t-att-href="stylesheet" rel="stylesheet" />
+        </t>
+        <xpath expr="//title" position="replace">
+            <title>Validation Error</title>
+        </xpath>
+        
+        <div id="notfound">
+            <div class="notfound">
+                <div class="notfound-404">
+                    <h1>OOPS!</h1>
+                </div>
+                <p>Validation Error <br/> Please try again or contact support.</p>
+                <a href="/">Go To Homepage</a>
+            </div>
+        </div>
+    </template>
+    
+    <!-- exception -->
+    <template id="exception_page">
+        <t t-set="fonts_link" t-value="'https://fonts.googleapis.com/css?family=Montserrat:200,400,700'" />
+        <t t-set="stylesheet" t-value="'/clm/static/src/css/style.css'" />
+    
+        <t t-set="title"></t>
+
+        <t t-jquery="head" t-operation="append">
+            <link t-att-href="fonts_link" rel="stylesheet" />
+            <link t-att-href="stylesheet" rel="stylesheet" />
+        </t>
+        <xpath expr="//title" position="replace">
+            <title>Error</title>
+        </xpath>
+        
+        <div id="notfound">
+            <div class="notfound">
+                <div class="notfound-404">
+                    <h1>OOPS!</h1>
+                </div>
+                <p>Exception Occured <br/> Please try again or contact support.</p>
+                <a href="/">Go To Homepage</a>
+            </div>
+        </div>
+    </template>
+    
+</odoo>

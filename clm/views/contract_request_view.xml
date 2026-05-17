@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--Main FORM view-->
+    <record id="contract_request_form_view" model="ir.ui.view">
+        <field name="name">contract.request.form.view</field>
+        <field name="model">contract.request</field>
+        <field name="arch" type="xml">
+            <form sample="1">
+                <header>
+                    <field name="state" widget="statusbar" clickable="True" />
+                    <button string="Confirm" name="action_request_structure" type="object"
+                        states="draft"
+                        class="oe_highlight" />
+
+                    <button string="Approve" name="action_approve_request_draft" type="object"
+                        states="draft"
+                        class="oe_highlight"
+                        groups="clm.group_legal_manager,clm.group_admin_user" />
+
+                    <button string="Confirm" name="action_request_legal" type='object'
+                        states="structure" class="oe_highlight" />
+
+                    <button string="Confirm" name="action_request_finance" type="object"
+                        states="legal" class="oe_highlight" />
+
+                    <button string="Approve" name="action_request_approve" type="object"
+                        class="oe_highlight" states="finance" />
+
+                    <button string="Set To Draft" name="action_request_draft" type="object"
+                        states="rejected"
+                        groups="clm.group_legal_manager,clm.group_admin_user" />
+
+                    <button string="View Contract" name="action_view_contract" type="object"
+                        states="approved"
+                        groups="clm.group_department_user,clm.group_department_manager,clm.group_finance_manager,clm.group_general_manager"
+                        class="oe_highlight" />
+                    <button string="Create Contract" name="action_create_contract" type="object"
+                        states="approved"
+                        groups="clm.group_legal_manager,clm.group_admin_user"
+                        class="oe_highlight" />
+
+                    <button string="Reject" name="action_request_reject" type="object"
+                        groups="clm.group_department_manager,clm.group_legal_manager,clm.group_finance_manager,clm.group_general_manager,clm.group_admin_user"
+                        states="structure,legal,finance" />
+
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Rejected" bg_color="bg-danger"
+                        attrs="{'invisible': [('state', '!=', 'rejected')]}" />
+                    <widget name="web_ribbon" title="Approved" bg_color="bg-success"
+                        attrs="{'invisible': [('state', '!=', 'approved')]}" />
+                    <widget name="web_ribbon" title="Cancelled" bg_color="bg-danger"
+                        attrs="{'invisible': [('state', '!=', 'cancelled')]}" />
+                    <field name="active" invisible="1" />
+                    <div class="oe_title">
+
+                        <h1 class="mt0">
+                            <field name="order_number" readonly="1" />
+                        </h1>
+                    </div>
+                    <group name="main">
+                        <group>
+                            <field name="request_date" invisible="1" />
+                            <field name="department_id"
+                                options="{'no_create': True, 'no_open': True}"
+                                attrs="{'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" />
+
+
+                            <field name="contract_title" placeholder="Title"
+                                attrs="{'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" />
+
+                            <field name="contract_type" placeholder="Type"
+                                selection="[('sale','Sale'),('purchase','Purchase')]"
+                                attrs="{'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" />
+                            <field name="is_external"
+                                attrs="{'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" />
+
+                        </group>
+                        <group>
+                            <field name="allowed_user_ids" invisible="1" string="Allowed Users"
+                                widget="many2many_tags" />
+                            <field name="user_id" string="Requesting User"
+                                options="{'no_create': True, 'no_open': True}"
+                                attrs="{'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" />
+                            <field name="contracting_party_id"
+                                    placeholder="Supplier or Customer"
+                                    options="{'no_create': True, 'no_open': True}"
+                                    attrs="{'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}"
+                                    domain="['|', ('category_id.name', '=', 'Partner'), ('is_company', '=', True)]" />
+                            <field name="contract_purpose" placeholder="Purpose"
+                            attrs="{'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" />
+                            
+                        </group>
+                    </group>
+                    <group>
+
+                        <group>
+                            <field name="pricing_type" attrs="{'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}"/>
+                            <field name="contract_amount" widget="monetary"
+                                options="{'currency_field': 'currency_id'}"
+                                attrs="{'invisible': [('pricing_type', '!=', 'fixed')], 'required': [('pricing_type', '=', 'fixed')], 'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" />
+                            
+                            <field name="percentage_rate" widget="percentage"
+                                attrs="{'invisible': [('pricing_type', '!=', 'percentage')],'required': [('pricing_type', '=', 'percentage')],'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" />
+                            
+                            <field name="percentage_base" placeholder="SO, Invoice, ..."
+                                attrs="{'invisible': [('pricing_type', '!=', 'percentage')],'required': [('pricing_type', '=', 'percentage')], 'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" />
+                            
+
+                            <label for="unit_price" attrs="{'invisible': [('pricing_type', '!=', 'unit')]}"/>
+                            <div class="d-flex" attrs="{'invisible': [('pricing_type', '!=', 'unit')]}" >
+                                <field name="unit_price"
+                                    attrs="{'invisible': [('pricing_type', '!=', 'unit')], 'required': [('pricing_type', '=', 'unit')], 'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" />
+                                <span class="o_form_label mx-3 oe_edit_only"> / </span>
+                                <field name="uom_id" placeholder="UoM"
+                                    attrs="{'invisible': [('pricing_type', '!=', 'unit')], 'required': [('pricing_type', '=', 'unit')],'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" />
+                            </div>
+                            <field name="quantity"
+                                attrs="{'invisible': [('pricing_type', '!=', 'unit')], 'required': [('pricing_type', '=', 'unit')],'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" />
+                            <field name="estimated_amount" attrs="{'invisible': [('pricing_type', '!=', 'unit')],'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" />
+                            
+                            <field name="service_base"
+                                attrs="{'invisible': [('pricing_type', '!=', 'service')], 'required': [('pricing_type', '=', 'service')],'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}"/>
+
+                            <field name="payment_terms"
+                                attrs="{'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" />
+
+                        </group>
+
+                        <group>
+                            <field name="currency_id" options="{'no_create': True, 'no_open': True}"
+                                attrs="{'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" />
+
+                            <label for="payment_period" />
+                            <div>
+                                <field name="payment_period" style="max-width: 90%"
+                                    attrs="{'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" />
+                                <span> days</span>
+                            </div>
+
+                            <label for="contract_period" />
+                            <div class="d-flex">
+                                <field name="contract_period"
+                                    attrs="{'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" />
+                                <span class="o_form_label mx-3"> - </span>
+                                <field name="period_unit"
+                                    attrs="{'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" />
+                            </div>
+                        </group>
+
+
+                    </group>
+                    <group>
+                        <group>
+                            <field name="is_verified" invisible="1" />
+
+                            <field name="start_date"
+                                attrs="{'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" />
+                            <!-- <field name="contract_purpose" placeholder="Purpose"
+                                attrs="{'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" /> -->
+
+                            </group>
+                    </group>
+
+                    <notebook>
+                        <page name="notes" string="Notes">
+                            <group>
+                                <field name="observation" nolabel="1" placeholder="Notes..."
+                                    attrs="{'readonly':[('state','in', ['structure','legal','finance','approved','cancelled'])]}" />
+                            </group>
+
+                        </page>
+
+                        <page name="legacy_doc" string="Legacy"
+                            groups="clm.group_legal_manager,clm.group_admin_user"
+                        >
+                            <group>
+                                <group>
+                                    <field name="is_legacy" widget="boolean_toggle"
+                                        attrs="{'readonly':[('state','!=', 'draft')]}" />
+                                    <field name="request_date"
+                                        attrs="{'readonly':[('state','!=', 'draft')], 'invisible':['|',('is_legacy','=', False),('state', '!=', 'draft')]}" />
+
+                                </group>
+                                <group>
+                                    <field name="legacy_reference"
+                                        attrs="{'readonly':[('state','!=', 'draft')],'invisible':[('is_legacy','=', False)]}" />
+
+                                </group>
+                            </group>
+                            <group name="validation_dates" string="Validation Dates"
+                                attrs="{'invisible':['|',('is_legacy','=', False),('state', '!=', 'draft')]}">
+                                <group>
+                                    <field name="structure_sign_date"
+                                        attrs="{'invisible':[('state','!=', 'draft')]}" />
+                                    <field name="dg_sign_date"
+                                        attrs="{'invisible':[('state','!=', 'draft')]}" />
+
+                                </group>
+
+                                <group>
+                                    <field name="legal_sign_date"
+                                        attrs="{'invisible':[('state','!=', 'draft')]}" />
+
+                                    <field name="finance_sign_date"
+                                        attrs="{'invisible':[('state','!=', 'draft')]}" />
+
+                                </group>
+                            </group>
+                        </page>
+
+                        <page name="refuse_reason" string="Refuse Reason"
+                            attrs="{'invisible': [('state', '!=', 'rejected')]}">
+                            <group name="refuse_reason" string="Refuse Reason">
+                                <group>
+                                    <field name="refuse_reason_id" />
+                                </group>
+                            </group>
+
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" />
+                    <field name="activity_ids" />
+                    <field name="message_ids" widget="mail_thread" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree view -->
+    <record id="contract_request_tree_view" model="ir.ui.view">
+        <field name="name">contract.request.tree.view</field>
+        <field name="model">contract.request</field>
+        <field name="arch" type="xml">
+            <tree sample="1">
+
+                <field name="order_number" decoration-bf="1" />
+                <field name="request_date" />
+                <field name="user_id" widget="many2one_avatar_user" optional="show"
+                    string="Requested By" />
+                <field name="department_id" />
+                <field name="contract_title" />
+                <field name="contracting_party_id" />
+                <field name="contract_amount" decoration-bf="1" />
+                <field name="state" widget="badge" decoration-muted="state == 'draft'"
+                    decoration-primary="state == 'structure'" decoration-info="state == 'legal'"
+                    decoration-warning="state == 'finance'"
+                    decoration-success="state == 'approved'" decoration-danger="state == 'rejected'" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- kanban view -->
+    <record id="contract_request_kanban_view" model="ir.ui.view">
+        <field name="name">contract.request.kanban.view</field>
+        <field name="model">contract.request</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile" default_group_by="state" records_draggable="true"
+                quick_create="false" sample="1">
+                <field name="state" />
+                <field name="department_id" />
+                <field name="request_date" />
+                <field name="contract_title" />
+                <field name="contracting_party_id" />
+                <progressbar field="state"
+                    colors='{"draft": "muted", "structure": "info", "legal": "primary", "finance": "warning", "dg": "dark", "approved": "success",
+                                    "rejected": "danger", "cancelled": "danger" }' />
+
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_content oe_kanban_global_click"
+                            style="margin-bottom: 10px;">
+                            <div class="row">
+                                <div class="col-10">
+                                    <strong>
+                                        <field name="department_id" />
+                                    </strong>
+                                </div>
+                                <div class="col-2">
+                                    <span class="float-right badge badge-secondary">
+                                        <field name="request_date" />
+                                    </span>
+                                </div>
+                                <div class="col-12">
+                                    <field name="contract_title" />
+                                </div>
+                                <div class="col-12">
+                                    <field name="contracting_party_id" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6 text-left small" title="Contract Type">
+                                    <field name="contract_type" />
+                                </div>
+                                <div class="col-6 text-right text-muted small"
+                                    title="Requesting User">
+                                    <i class="fa fa-user-circle me-1"></i>
+                                    <field name="user_id" />
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="contract_request_search_view" model="ir.ui.view">
+        <field name="name">contract.request.search.view</field>
+        <field name="model">contract.request</field>
+        <field name="arch" type="xml">
+            <search>
+
+                <field name="order_number" filter_domain="[('order_number', 'ilike', self)]" />
+                <field name="contract_title" />
+                <field name="department_id" />
+                <field name="contract_type" />
+                <field name="user_id" string="User"
+                    filter_domain="['|', ('user_id.work_email', 'ilike', self), ('user_id.name', 'ilike', self)]" />
+                <field name="contracting_party_id" string="Partner"
+                    filter_domain="[('contracting_party_id.name', 'ilike', self)]" />
+
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]" />
+                <separator />
+                <filter string="Sale Requests" name="state" domain="[('contract_type','=','sale')]" />
+                <filter string="Purchase Requests" name="state"
+                    domain="[('contract_type','=','purchase')]" />
+                <filter string="External Requests" name="is_external"
+                    domain="[('is_external','=',True)]" />
+                <separator />
+                <filter string="Pending Legal" name="state" domain="[('state','=','structure')]" />
+                <filter string="Pending Finance" name="state" domain="[('state','=','legal')]" />
+                <filter string="Pending DG" name="state" domain="[('state','=','finance')]" />
+
+                <group expand="0" string="Group By">
+                    <filter string="State" name="group_request_state" context="{'group_by':'state'}" />
+                    <filter string="Type" name="group_contract_type"
+                        context="{'group_by':'contract_type'}" />
+                    <filter string="Structure" name="group_request_department"
+                        context="{'group_by':'department_id'}" />
+                    <filter string="Payment Period" name="group_payment_period"
+                        context="{'group_by':'payment_period'}" />
+                    <filter string="Contracting Party" name="group_contracting_party_id"
+                        context="{'group_by':'contracting_party_id'}" />
+                    <filter string="Request Date" name="request_date" domain="[]"
+                        context="{'group_by': 'request_date'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="contract_request_graph_view" model="ir.ui.view">
+        <field name="name">contract.request.graph.view</field>
+        <field name="model">contract.request</field>
+        <field name="arch" type="xml">
+            <graph string="Contract Requests">
+                <field name="state" type="row" />
+                <field name="contract_amount" type="measure" />
+                <!-- <field name="request_date" type="row"/> -->
+            </graph>
+        </field>
+    </record>
+
+    <record id="contract_request_pivot_view" model="ir.ui.view">
+        <field name="name">contract.request.pivot.view</field>
+        <field name="model">contract.request</field>
+        <field name="arch" type="xml">
+            <pivot string="Contract Requests">
+                <field name="state" type="row" />
+                <field name="contract_amount" type="measure" />
+                <field name="request_date" type="col" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_contract_request" model="ir.actions.act_window">
+        <field name="name">Contract Request</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">contract.request</field>
+        <field name="context">{'search_default_group_request_state':1}</field>
+        <field name="view_mode">kanban,tree,form,search,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face"> No contract request found. Let's create one! </p>
+        </field>
+    </record>
+
+    <!-- menuitems -->
+    <!-- root -->
+    <menuitem
+        name="Contracts Management"
+        id="menu_contract_management_root"
+        sequence="20"
+        groups="clm.group_department_user,clm.group_department_manager,clm.group_legal_manager,clm.group_finance_manager,clm.group_general_manager,clm.group_admin_user" />
+    <!-- requests -->
+    <menuitem
+        id="menu_request_sub_menu"
+        name="Requests"
+        parent="menu_contract_management_root"
+        groups="clm.group_department_user,clm.group_department_manager,clm.group_legal_manager,clm.group_finance_manager,clm.group_general_manager,clm.group_admin_user"
+        sequence="1" />
+    <menuitem
+        id="menu_submit_contract_request"
+        parent="menu_request_sub_menu"
+        action="action_contract_request"
+        sequence="1" />
+
+    <menuitem
+        id="menu_submit_amendment_request"
+        parent="menu_request_sub_menu"
+        action="action_amendment_request"
+        sequence="2" />
+
+    <!-- Contracts -->
+    <menuitem
+        id="menu_contract_sub_menu"
+        name="Contracts"
+        parent="menu_contract_management_root"
+        groups="clm.group_department_user,clm.group_department_manager,clm.group_legal_manager,clm.group_finance_manager,clm.group_general_manager,clm.group_admin_user"
+        sequence="11" />
+    <menuitem
+        id="menu_contract"
+        name="Contracts"
+        parent="menu_contract_sub_menu"
+        action="legal_contract_action"
+        sequence="2" />
+
+    <menuitem
+        id="menu_amendment"
+        name="Amendments"
+        parent="menu_contract_sub_menu"
+        action="legal_contract_amendment_list_action"
+        sequence="4" />
+
+
+    <!-- Partners -->
+    <menuitem
+        id="menu_legal_customer"
+        name="Partners"
+        parent="menu_contract_sub_menu"
+        action="action_filtered_contacts"
+        groups="clm.group_department_user,clm.group_department_manager,clm.group_legal_manager,clm.group_finance_manager,clm.group_general_manager,clm.group_admin_user"
+        sequence="110" />
+    <!-- Configuration Menu-->
+    <menuitem
+        id="menu_config_sub_menu"
+        name="Configuration"
+        parent="menu_contract_management_root"
+        groups="clm.group_legal_manager,clm.group_general_manager,clm.group_admin_user"
+        sequence="12" />
+
+    <menuitem
+        id="menu_template_configuration"
+        name="Templates"
+        parent="menu_config_sub_menu"
+        sequence="110" />
+    <menuitem
+        id="menu_fields_configuration"
+        name="Fields"
+        parent="menu_config_sub_menu"
+        sequence="120" />
+    
+    <menuitem
+        id="menu_uom_configuration"
+        name="UoM"
+        parent="menu_config_sub_menu"
+        sequence="160"
+        groups="clm.group_admin_user" />
+    
+    <menuitem
+        id="menu_settings_configuration"
+        name="Settings"
+        parent="menu_config_sub_menu"
+        sequence="180"
+        groups="clm.group_admin_user" />
+
+    <!-- sale  -->
+    <menuitem
+        id="menu_legal_contract_sale_template"
+        parent="menu_template_configuration"
+        action="action_legal_contract_template_sale"
+        sequence="4" />
+
+    <!-- purchase -->
+    <menuitem
+        id="menu_legal_contract_purchase_template"
+        parent="menu_template_configuration"
+        action="action_legal_contract_template_purchase"
+        sequence="3" />
+
+    <!-- external contracts template -->
+    <!-- <menuitem
+        id="menu_legal_contract_external_template"
+        parent="menu_template_configuration"
+        action="action_legal_contract_template_external"
+        sequence="2"/>
+     -->
+    <!-- amendment -->
+    <menuitem
+        id="menu_legal_contract_amendment_template"
+        parent="menu_template_configuration"
+        action="action_legal_contract_template_amendment"
+        sequence="1" />
+    <!-- fields -->
+    <menuitem
+        id="menu_legal_contract_template_fields"
+        parent="menu_fields_configuration"
+        action="action_legal_contract_template_fields"
+        sequence="1" />
+    
+    <menuitem
+        id="menu_legal_uom"
+        parent="menu_uom_configuration"
+        action="uom.product_uom_form_action"
+        groups="clm.group_admin_user"
+        sequence="1" />
+
+    <menuitem id="clm_menu_settings"
+        name="Settings"
+        parent="menu_settings_configuration"
+        sequence="0"
+        action="clm_config_settings_action"
+        groups="clm.group_admin_user"/>
+</odoo>

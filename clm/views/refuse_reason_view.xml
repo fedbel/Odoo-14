@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!--Main FORM view-->
+    <record id="refuse_reason_form_view" model="ir.ui.view">
+        <field name="name">refuse.reason.form.view</field>
+        <field name="model">refuse.reason</field>
+        <field name="arch" type="xml">
+            <form sample="1">
+                <sheet>
+                    <group name="main">
+                        <group>
+                            <field name="active" invisible="1" />
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="refuse_reason_tree_view" model="ir.ui.view">
+        <field name="name">refuse.reason.tree.view</field>
+        <field name="model">refuse.reason</field>
+        <field name="arch" type="xml">
+            <tree sample="1" editable="bottom">
+
+                <field name="active" invisible="1" />
+                <field name="name" decoration-bf="1"/>
+                
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_refuse_reason" model="ir.actions.act_window">
+        <field name="name">Refuse Reasons</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">refuse.reason</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face"> No refuse reason found. Let's create one! </p>
+        </field>
+    </record>
+
+    <record id="legal_contract_annex_form_view" model="ir.ui.view">
+        <field name="name">legal.contract.annex.form.view</field>
+        <field name="model">legal.contract.annex</field>
+        <field name="arch" type="xml">
+            <form sample="1">
+                <sheet>
+                    <group name="main">
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="legal_contract_annex_tree_view" model="ir.ui.view">
+        <field name="name">legal.contract.annex.tree.view</field>
+        <field name="model">legal.contract.annex</field>
+        <field name="arch" type="xml">
+            <tree sample="1" editable="bottom">
+                <field name="name" decoration-bf="1"/>
+                <field name="color"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_legal_contract_annexes" model="ir.actions.act_window">
+        <field name="name">Annexes</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">legal.contract.annex</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face"> No annexes found. Let's create one! </p>
+        </field>
+    </record>
+
+    <menuitem 
+        id="menu_refuse_reason_configuration" 
+        name="Refuse Reasons" 
+        parent="menu_config_sub_menu" 
+        sequence="130"/>
+
+    <menuitem
+        id="menu_refuse_reason"
+        parent="menu_refuse_reason_configuration"
+        action="action_refuse_reason"
+        sequence="1"/>
+
+    <menuitem 
+        id="menu_contract_annexes_configuration" 
+        name="Annexes" 
+        parent="menu_config_sub_menu" 
+        sequence="140"/>
+
+    <menuitem
+        id="menu_legal_contract_annexes"
+        parent="menu_contract_annexes_configuration"
+        action="action_legal_contract_annexes"
+        sequence="1"/>
+
+
+
+</odoo>

@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="legal_contract_template">
+        <t t-call="web.html_container">
+            <link
+                href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap"
+                rel="stylesheet" />
+            <t t-foreach="docs" t-as="o">
+                <t t-call="clm.contract_footer">
+                    <div class="page"
+                        style="page-break-before:always;font-family: 'Times New Roman', Times, serif;">
+
+                        <!-- header -->
+                        <div class="d-flex align-items-center first-page">
+                            <img t-if="res_company.logo"
+                                t-att-src="image_data_uri(res_company.logo)"
+                                style="max-height: 80px;" />
+                            <div class="ml-5" style="font-size:12px">
+
+                                <div t-field="res_company.name" />
+
+                                <div style="text">
+                                    <span t-field="res_company.street" />
+                                    <span> - </span>
+                                    <span t-field="res_company.city" />
+                                    <span> - </span>
+                                    <span t-field="res_company.state_id.name" />
+                                    <span> - </span>
+                                    <span t-field="res_company.country_id.name" />
+                                </div>
+
+                                <div style="text">
+
+                                    <span>N° Adhérent:</span>
+                                    <span t-field="res_company.num_adherent" />
+                                    <span> - RC:</span>
+                                    <span t-field="res_company.company_registry" />
+                                    <span> - N.I.F</span>
+                                    <span t-field="res_company.vat" />
+
+                                </div>
+
+                                <div style="fax">
+                                    <span>N° Tel:</span>
+                                    <span t-field="res_company.phone" />
+                                    <span> - N° Fax:</span>
+                                    <span t-field="res_company.fax" />
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- end header -->
+
+                        <!-- box title -->
+                        <div class="page"
+                            style="page-break-after: always; font-family: 'Times New Roman', Times, serif; font-size:15px; position: relative; height: 100%;">
+                            <div
+                                style="position: absolute; left: 60px; top:340px; text-align: center; padding: 50px 0; width: 88%;">
+                                <h1 class="text-center text-uppercase"
+                                    style="border: 2px solid black; padding: 50px; box-sizing: border-box; font-size: 28px;">
+                                    <strong>Contrat N° <t t-esc="o.order_number" />
+                                    </strong>
+                                    <br />
+                                    <span t-esc="o.contract_title" style="font-size: 28px;" />
+                                </h1>
+                            </div>
+                        </div>
+                        <!-- end box title  -->
+
+
+                        <t t-if="o.contract_type == 'sale' or o.contract_type == 'purchase' ">
+                            <div class="page"
+                                style="font-family: 'Times New Roman', Times, serif; font-size: 12px; page-break-after: always;text-align: justify; line-height: 2.5;">
+                                <h3 class="text-center" style="font-weight: bold;">IDENTIFICATION
+                                    DES PARTIES</h3>
+                                <p>Le présent contrat est conclu :</p>
+                                <p>
+                                    <u>Entre:</u>
+                                </p>
+                                <p>
+                                    <span t-field="res_company.name" />dont le siège est sis à <span t-field="res_company.street" /> 
+                                    <span t-field="res_company.city" /> <span t-field="res_company.state_id.name" /> 
+                                    <span t-field="res_company.country_id.name" />, repésentée par Monsieur <span t-field="o.gm_name" />
+                                    Directeur Général ayant tous les pouvoirs aux fins des présentes
+                                    agissant au nom et pour le compte de <span t-field="res_company.name" />.</p>
+                                <p>Ci-après dénommée « <span t-field="res_company.name" /> ».</p>
+
+                                <t t-if="o.contract_type == 'sale' ">
+
+                                    <p style="text-align:right;">D'une part;</p>
+                                    <p>
+                                        <u>Et :</u>
+                                    </p>
+                                    <p>
+                                        <span t-field="o.partner_id.name" />, <t
+                                            t-if="o.partner_id.title.name and o.partner_id.representative_name">
+                                        représenté(e) par <span t-esc="o.partner_id.title.name" /> <span
+                                                t-esc="o.partner_id.representative_name" />
+                                        </t>
+                                        <t
+                                            t-if="o.partner_id.function or ''"> en qualité de <span
+                                                t-esc="o.partner_id.function" />, </t>
+                                        <t
+                                            t-if="o.partner_id.street or o.partner_id.city or o.partner_id.state_id.name or o.partner_id.country_id.name">
+                                        dont le siège social est sis à <t
+                                                t-if="o.partner_id.street or ''"><span
+                                                    t-field="o.partner_id.street" />,</t>
+                                            <t
+                                                t-if="o.partner_id.city or ''">
+                                                <span t-field="o.partner_id.city" />,</t>
+                                            <t
+                                                t-if="o.partner_id.state_id.name or ''">
+                                                <span t-field="o.partner_id.state_id.name" />,</t>
+                                            <t
+                                                t-if="o.partner_id.country_id.name or ''">
+                                                <span t-field="o.partner_id.country_id.name" />,</t>
+                                        </t>
+                                        <t
+                                            t-if="o.partner_id.commercial_register or ''"> et
+                                        immatriculé(e) au registre de commerce sous le n° <span
+                                                t-esc="o.partner_id.commercial_register" />
+                                        </t>
+                                        . </p>
+                                    <p style="text-align:right;">D'autres part;</p>
+
+                                    <p>Ci-après désignés par l'expression « CLIENT ».</p>
+                                    <p>Il a été arrêté et convenu ce qui suit :</p>
+
+                                </t>
+
+                                <t t-if="o.contract_type == 'purchase' ">
+                                    <p style="text-align:right;">D'une part;</p>
+                                    <p>
+                                        <u>Et :</u>
+                                    </p>
+                                    <p>
+                                        <span t-field="o.partner_id.name" />, <t
+                                            t-if="o.partner_id.commercial_register or ''">
+                                        immatriculé(e) au registre de commerce sous le n° <span
+                                                t-esc="o.partner_id.commercial_register" />
+                                        </t>
+                                        <t
+                                            t-if="o.partner_id.street or o.partner_id.city or o.partner_id.state_id.name or o.partner_id.country_id.name">
+                                        dont le siège social est sis à <t
+                                                t-if="o.partner_id.street or ''"><span
+                                                    t-field="o.partner_id.street" />,</t>
+                                            <t
+                                                t-if="o.partner_id.city or ''">
+                                                <span t-field="o.partner_id.city" />,</t>
+                                            <!-- <t t-if="o.partner_id.state_id.name or ''"> <span
+                                            t-field="o.partner_id.state_id.name"/>,</t> -->
+                                            <t
+                                                t-if="o.partner_id.country_id.name or ''">
+                                                <span t-field="o.partner_id.country_id.name" />,</t>
+                                        </t>
+                                        <t
+                                            t-if="o.partner_id.title.name and o.partner_id.representative_name">
+                                        représenté(e) par <span t-esc="o.partner_id.title.name" /> <span
+                                                t-esc="o.partner_id.representative_name" />
+                                        
+                                            <t
+                                                t-if="o.partner_id.function or ''"> en sa qualité de <span
+                                                    t-esc="o.partner_id.function" />
+                                            </t>
+                                        ayant tous les pouvoirs aux fins des présentes agissant au
+                                        nom et pour le compte de la société « <span
+                                                t-field="o.partner_id.name" /> ». </t>
+                                    </p>
+                                    <p style="text-align:right;">D'autres part;</p>
+                                    <p>Ci-après désignés collectivement « Les parties » et
+                                        individuellement « La partie » .</p>
+                                    <p>Il a été arrêté et convenu entre les parties de ce qui suit :</p>
+                                </t>
+
+
+                            </div>
+
+                            <!-- contract body -->
+                            <div
+                                style="font-family: 'Roboto'; font-size:16px;line-height: 1.5; margin-top: 30px; margin-bottom: 30px; margin-right: 10px; margin-left: 10px;text-align: justify;"
+                            >
+                                <t t-raw="records.get(o.id)" />
+                            </div>
+
+                            <t t-if="o.state in ['validated', 'active']">
+                                <div>
+                                    <t t-set="current_date" t-value="time.strftime('%d-%m-%Y')" />
+                                    <p style="text-align: right;font-weight: bold;">Fait à RELIZANE
+                                        le <t t-if="o.effective_date">
+                                            <t t-esc="o.effective_date.strftime('%d-%m-%Y')" />
+                                        </t>
+                                        <t
+                                            t-else="">
+                                            <t t-esc="o.start_date.strftime('%d-%m-%Y')" />
+                                        </t></p>
+                                </div>
+
+                                <!-- signing section -->
+                                <div style="margin-top:40px;">
+                                    <table style="width:100%; font-weight:bold; text-align:left;">
+                                        <tr>
+                                            <!-- left signature -->
+                                            <td style="width:40%;">
+                                                <t t-if="o.contract_type == 'sale'">
+                                                    <u>Pour <span t-field="res_company.name" /></u>
+                                                </t>
+                                                <t t-if="o.contract_type == 'purchase'">
+                                                    <u>P/Le fournisseur</u>
+                                                </t>
+                                            </td>
+
+                                            <!-- space for signing -->
+                                            <td style="width:20%;"></td>
+
+                                            <!-- right signature -->
+                                            <td style="width:40%;">
+                                                <t t-if="o.contract_type == 'sale'">
+                                                    <u>Pour le Client</u>
+                                                </t>
+                                                <t t-if="o.contract_type == 'purchase'">
+                                                    <u>P/Le client</u>
+                                                </t>
+                                            </td>
+                                        </tr>
+
+                                        <!-- purchase only -->
+                                        <t t-if="o.contract_type == 'purchase'">
+                                            <tr>
+                                                <td> Nom et Prénom: <span
+                                                        t-field="o.partner_id.representative_name" />
+                                                </td>
+                                                <td></td>
+                                                <td>
+                                                    Nom et Prénom:
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td> Qualité: <span t-field="o.partner_id.function" />
+                                                </td>
+                                                <td></td>
+                                                <td>
+                                                    Qualité:
+                                                </td>
+                                            </tr>
+                                        </t>
+
+                                        <!-- spece for signing -->
+                                        <tr>
+                                            <td style="height:120px;"></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </t>
+                        </t>
+                        <t t-else="">
+                            <div
+                                style="margin-top: 30px; margin-bottom: 30px; margin-right: 10px; margin-left: 10px;text-align: justify; font-family: 'Times New Roman',Times,serif; font-size: 12px; line-height: 1.5;">
+                                <t t-raw="records.get(o.id)" />
+                            </div>
+                        </t>
+                    </div>
+                </t>
+
+            </t>
+        </t>
+    </template>
+</odoo>

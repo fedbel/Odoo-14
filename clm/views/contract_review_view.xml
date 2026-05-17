@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="legal_contract_review_view_tree" model="ir.ui.view">
+        <field name="name">legal.contract.review.view.tree</field>
+        <field name="model">legal.contract.review</field>
+        <field name="arch" type="xml">
+            <tree string="">
+                <field name="user_id" />
+                <field name="contract_review" />
+                <field name="requested_change" />
+
+            </tree>
+        </field>
+    </record>
+    <record id="legal_contract_review_view_form" model="ir.ui.view">
+        <field name="name">legal.contract.review.view.form</field>
+        <field name="model">legal.contract.review</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="user_id" readonly="1"
+                                options="{'no_create': True, 'no_open': True}" />
+
+                        </group>
+                        <group>
+                            <field name="contract_review" />
+
+                        </group>
+
+                    </group>
+
+                    <group>
+                        <field name="requested_change"
+                            attrs="{'invisible':[('contract_review', 'in', ['approve', False])], 'required': [('contract_review', '=', 'change')]}" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

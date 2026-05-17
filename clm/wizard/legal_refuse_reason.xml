@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="legal_refuse_reason_view_form" model="ir.ui.view">
+        <field name="name">legal.refuse.reason.form</field>
+        <field name="model">legal.refuse.reason</field>
+        <field name="arch" type="xml">
+            <form string="Refuse Reason">
+                <group class="oe_title">
+
+                    <field name="is_contract_request" invisible="1" />
+                    <field name="is_amendment_request" invisible="1" />
+                    <field name="is_contract" invisible="1" />
+                    <field name="is_amendment" invisible="1" />
+                    <field name="contract_request_id" readonly="1"
+                        attrs="{'invisible': [('is_contract_request', '=', False)]}" />
+                    <field name="amendment_request_id" readonly="1"
+                        attrs="{'invisible': [('is_amendment_request', '=', False)]}" />
+                    <field name="contract_id" readonly="1"
+                        attrs="{'invisible': [('is_contract', '=', False)]}" />
+                    <field name="amendment_id" readonly="1"
+                        attrs="{'invisible': [('is_amendment', '=', False)]}" />
+                    <field name="refuse_reason_id" />
+                </group>
+                <footer>
+                    <button name="action_confirm_rejection" string="Submit" type="object"
+                        class="btn-primary" />
+                    <button string="Cancel" class="btn-secondary" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="legal_refuse_reason_action" model="ir.actions.act_window">
+        <field name="name">Refuse Reason</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">legal.refuse.reason</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="legal_refuse_reason_view_form" />
+        <field name="target">new</field>
+    </record>
+</odoo>

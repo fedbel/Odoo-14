@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="contractual_monitoring_template">
+        <t t-call="web.html_container">
+            <t t-call="clm.contract_footer">
+                <div class="page" style="page-break-before:always;">
+
+                    <!-- header -->
+                    <div class="d-flex align-items-center first-page">
+                        <table class="table table-sm" style="width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th rowspan="3" style="text-align: center;">
+                                        <img t-if="res_company.logo"
+                                            t-att-src="image_data_uri(res_company.logo)"
+                                            style="max-height: 80px;" />
+                                    </th>
+
+                                    <th rowspan="3" style="text-align: center; font-size: 40px;">
+                                        Tableau de bord de veille contractuelle
+                                    </th>
+
+                                    <th style="text-align: left;">
+                                        Référence : JUR_EN_04
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <th style="text-align: left;">
+                                        Version : 00
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <th style="text-align: left;">
+                                        Date : 18/02/2021
+                                    </th>
+                                </tr>
+                            </thead>
+                        </table>
+
+
+                    </div>
+
+                    <div class="page"
+                        style="page-break-after: avoid; margin top: 20px; font-size:15px; font-family: 'Times New Roman', Times, serif; position: relative; height: 100%;">
+                        <p style="margin top: 80px; margin-right: 100px; font-size:20px;"> Tableau
+                            de bord de suivi des contrats de prestation :</p>
+
+                        <table class="table table-bordered">
+                            <thead class="text-nowrap thead-dark">
+                                <tr class="text-center">
+                                    <th scope="col">Intitulé du Contrat</th>
+                                    <th scope="col">Montant du Contrat</th>
+                                    <th scope="col">N° d'Avenant</th>
+                                    <th scope="col">Pilote du Contrat</th>
+                                    <th scope="col">Situation</th>
+                                    <th scope="col">Remarque(s)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="docs" t-as="o">
+                                    <tr>
+                                        <td>
+                                            <t t-esc="o.amount_ttc" />
+                                        </td>
+                                        <td>
+                                            <t t-esc="o.legal_amendment_count" />
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="o.department_id.name" />
+                                        </td>
+                                        <td>
+                                            <t t-esc="o.contract_situation" />
+                                        </td>
+                                        <td>
+                                            <t t-esc="o.contract_observation" />
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

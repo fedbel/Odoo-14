@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="model">res.partner</field>
+        <field type="xml" name="arch">
+
+          
+            <xpath expr="//notebook/page[@name='internal_notes']" position="before">
+                <page name="feedback" string="Feedback"
+                    groups="clm.group_department_user,clm.group_department_manager,clm.group_legal_manager,clm.group_finance_manager,clm.group_general_manager,clm.group_admin_user">
+                    <field name="feedback_ids" />
+                </page>
+
+            </xpath>
+
+            <xpath expr="//group/group[2]/field[@name='category_id']" position="after">
+                <field name="is_verified"
+                    groups="clm.group_legal_manager,clm.group_admin_user" />
+            </xpath>
+
+            <!-- company deets -->
+            <xpath expr="//group/group[1]/field[@name='vat']" position="before">
+                <field name="company_status" placeholder="EURL, SARL, SAS..." />
+
+            </xpath>
+            <xpath expr="//group/group[1]/field[@name='vat']" position="after">
+                <field name="nis" placeholder="e.g. 76453864587658" />
+                <field name="commercial_register" placeholder="e.g 10B0001234 -01/06" />
+                <field name="permit_no" placeholder="Permit N°" />
+            </xpath>
+
+
+            <!-- Representative deets -->
+            <xpath expr="//group/group[2]/field[@name='title']" position="after">
+                <field name="representative_name" placeholder="Representative Name" />
+            </xpath>
+
+            <xpath expr="//field[@name='representative_name']" position="after">
+                <xpath expr="//field[@name='function']" position="move" />
+            </xpath>
+
+            <xpath expr="//field[@name='function']" position="attributes">
+                <attribute name='attrs' />
+            </xpath>
+            <xpath expr="//field[@name='title']" position="attributes">
+                <attribute name='attrs' />
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="attributes">
+                <attribute name='invisible'>1</attribute>
+            </xpath>
+            <xpath expr="//notebook/page[2]" position="attributes">
+                <attribute name='invisible'>1</attribute>
+            </xpath>
+
+            <!-- bank deets -->
+            <xpath expr="//notebook/page[@name='contact_addresses']" position="after">
+                <page string="Bank Account" name="bank_accounts"
+                    groups="clm.group_department_user,clm.group_department_manager,clm.group_legal_manager,clm.group_finance_manager,clm.group_general_manager,clm.group_admin_user">
+                    <group string="Bank Accounts">
+                        <field name="primary_bank_id" style="width:40%;" />
+                    </group>
+                    <group>
+                        <field name="bank_ids" nolabel="1" style="max-width:50%">
+                            <tree editable="bottom">
+                                <field name="sequence" widget="handle" />
+                                <field name="bank_id" />
+                                <field name="acc_number" />
+                            </tree>
+                        </field>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="view_partner_search" model="ir.ui.view">
+        <field name="inherit_id" ref="base.view_res_partner_filter" />
+        <field name="model">res.partner</field>
+        <field type="xml" name="arch">
+            <xpath expr="//search/separator[2]" position="after">
+                <filter string="Verified" name="is_verified" domain="[('is_verified','=', True)]" />
+                <filter string="Unverified" name="is_verified" domain="[('is_verified','=', False)]" />
+                <separator />
+            </xpath>
+        </field>
+    </record>
+
+  
+    <record id="action_filtered_contacts" model="ir.actions.act_window">
+        <field name="name">Contacts</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,tree,form,activity</field>
+        <field name="search_view_id" ref="base.view_res_partner_filter" />
+        <field name="context">{'default_is_company': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a contact in your address book
+            </p>
+            <p>
+                Odoo helps you to easily track all activities related to a customer.
+            </p>
+        </field>
+    </record>
+</odoo>

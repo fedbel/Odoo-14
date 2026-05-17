@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="legal_contract_amendment_form_view" model="ir.ui.view">
+        <field name="name">legal.contract.amendment.form.view</field>
+        <field name="model">legal.contract.amendment</field>
+        <field name="arch" type="xml">
+            <form sample="1">
+                <header>
+                    <field name="state" widget="statusbar" clickable="false" />
+
+                    <button string="Set To Review" name="action_send_for_review" type="object"
+                        states="draft"
+                        groups="clm.group_legal_manager,clm.group_admin_user"
+                        class="oe_highlight" />
+                    <button string="Validate" name="action_amendment_validated" type="object"
+                        states="review,reopened"
+                        groups="clm.group_department_user,clm.group_department_manager,clm.group_legal_manager,clm.group_finance_manager,clm.group_admin_user"
+                        class="oe_highlight" />
+                    <button string="Request Change" name="action_request_change" type="object"
+                        states="review" />
+                    <button string="Draft" name="action_amendment_draft" type="object"
+                        states="review" groups="clm.group_legal_manager" />
+
+                    <button string="Cancel" name="action_amendment_cancelled" type="object"
+                        states="draft,validated,active"
+                        groups="clm.group_legal_manager,clm.group_general_manager,clm.group_admin_user" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <span class="o_form_label">
+                            <field name="request_id" />
+                        </span>
+
+                        <h1 class="mt0">
+                            <field name="order_number" readonly="1" />
+                            <field name="requesting_user_id" invisible="1" />
+                            <field name="active" invisible="1" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="amendment_title"
+                                attrs="{'readonly':[('state','not in',['draft','reopened'])]}" />
+                            <field name="is_external" />
+
+                        </group>
+                        <group>
+                            <field name="contract_id" readonly="0" />
+                            <field name="template_id"
+                                domain="[('template_type', '=', 'amendment')]"
+                                attrs="{'required': [('is_external', '!=', True)], 'readonly':[('state','not in',['draft','reopened'])]}" />
+                            
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="amount_change"
+                                attrs="{'readonly':[('state','not in',['draft','reopened'])]}" />
+                            
+                            <field name="amendment_amount" widget="monetary"
+                                options="{'currency_field': 'currency_id'}"
+                                attrs="{'invisible': [('amount_change', '=', False)], 'readonly':[('state','not in',['draft','reopened'])]}" />
+                            
+                            <field name="vat"
+                            attrs="{'invisible': [('amount_change', '=', False)], 'readonly':[('state','not in',['draft','reopened'])]}" />
+                            <field name="currency_id" attrs="{'invisible': [('amount_change', '=', False)]}"/>
+                        </group>
+                        <group>
+                            <field name="payment_terms"
+                                attrs="{'invisible': [('amount_change', '=', False)], 'readonly':[('state','not in',['draft','reopened'])]}" />
+                            <label for="payment_period" attrs="{'invisible': [('amount_change', '=', False)]}"/>
+                            <div attrs="{'invisible': [('amount_change', '=', False)]}" >
+                                <field name="payment_period" style="max-width: 90%"
+                                    attrs="{'readonly':[('state','not in',['draft','reopened'])]}" />
+                                <span> days</span>
+                            </div>
+                            <field name="amount_ttc" widget="monetary"
+                                options="{'currency_field': 'currency_id'}"
+                                attrs="{'invisible': [('amount_change', '=', False)], 'readonly':[('state','not in',['draft','reopened'])]}" />
+                        </group>
+                    </group>
+
+                    <group>
+                        <group>
+                            <field name="start_date" placeholder="Start Date"
+                                attrs="{'readonly':[('state','not in',['draft','reopened'])]}" />
+
+                            <field name="effective_date" placeholder="Effective Date"
+                                attrs="{'readonly': [('state','in', ['review','active','expired','cancelled'])], 'invisible': [('state', 'not in', ['draft','validated','active','expired'])]}"
+                                groups="clm.group_legal_manager,clm.group_admin_user" />
+
+                        </group>
+                        <group>
+                            <field name="end_date" placeholder="End Date"
+                                attrs="{'readonly':[('state','not in',['draft','reopened'])]}" />
+                        </group>
+
+                    </group>
+                    <group>
+                        <group>
+                            <field name="review_period"
+                                attrs="{'readonly':[('state','not in',['draft','reopened'])]}" />
+                        </group>
+                        <group>
+                            <field name="notice_period"
+                                attrs="{'readonly':[('state','not in',['draft','reopened'])]}" />
+                        </group>
+
+                    </group>
+
+                    <notebook>
+                        <page name="participants" string="Participants">
+                            <group name="participants" string="Participants">
+                                <field name="allowed_user_ids" nolabel="1">
+                                    <tree editable="bottom" create="0" delete="0">
+                                        <field name="name" />
+                                    </tree>
+
+                                </field>
+                            </group>
+                        </page>
+                        <page name="legacy_doc" string="Legacy"
+                            groups="clm.group_legal_manager,clm.group_admin_user"
+                            attrs="{'invisible':[('is_legacy','=', False)]}">
+                            <group>
+                                <group>
+                                    <field name="is_legacy" readonly="0" />
+                                </group>
+                                <group>
+                                    <field name="legacy_reference"
+                                        readonly="0" />
+                                </group>
+                            </group>
+
+                        </page>
+                        <page
+                            name="cancel_reason" string="Cancel reason"
+                            attrs="{'invisible': [('state', '!=', 'cancelled')]}">
+                            <group name="cancel_reason" string="Cancel Reason">
+                                <group>
+                                    <field name="cancel_reason_id"
+                                        attrs="{'readonly': [('state', '=', 'cancelled')]}" />
+                                </group>
+                            </group>
+
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" />
+                    <field name="activity_ids" />
+                    <field name="message_ids" widget="mail_thread" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="legal_contract_amendment_tree_view" model="ir.ui.view">
+        <field name="name">legal.contract.amendment.view.tree</field>
+        <field name="model">legal.contract.amendment</field>
+        <field name="arch" type="xml">
+            <tree sample="1">
+                <field name="department_id" invisible="1" />
+                <field name="order_number" />
+                <field name="contract_id" />
+                <field name="start_date" />
+                <field name="end_date" />
+                <field name="state" widget="badge" decoration-success="state == 'active'"
+                    decoration-muted="state == 'draft'" decoration-danger="state == 'expired'"
+                    decoration-warning="state == 'review'" decoration-info="state == 'validated'" />
+                <field name="amount_change" />
+                <field name="amendment_amount" />
+                <field name="payment_terms" />
+                <field name="payment_period" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="legal_contract_amendment_search_view" model="ir.ui.view">
+        <field name="name">legal.contract.amendment.view.search</field>
+        <field name="model">legal.contract.amendment</field>
+        <field name="arch" type="xml">
+
+            <search string="Search Amendment">
+                <field name="order_number" filter_domain="[('order_number', 'ilike', self)]" />
+                <field name="contract_id"></field>
+                <field name="department_id" filter_domain="[('department_id', 'ilike', self)]" />
+                <field name="amendment_title" />
+                <field name="amount_change" />
+                <field name="payment_terms" />
+                <field name="payment_period" />
+
+                <filter string="Amount Change" name="amount_change"
+                    domain="[('amount_change', '=', True)]" />
+                <filter string="No Amount Change" name="amount_change"
+                    domain="[('amount_change', '=', False)]" />
+
+                <group expand="0" string="Group By">
+                    <filter string="Contract" name="constract" context="{'group_by':'contract_id'}" />
+                    <filter string="Structure" name="group_by_department_id"
+                        context="{'group_by':'department_id'}" />
+                    <filter string="Start Date" name="start_date"
+                        context="{'group_by':'start_date'}" />
+                    <filter string="End Date" name="end_date" context="{'group_by':'end_date'}" />
+                    <filter string="Payment Terms" name="payment_terms"
+                        context="{'group_by':'payment_terms'}" />
+                    <filter string="Payment Period" name="payment_period"
+                        context="{'group_by':'payment_terms'}" />
+                    <filter string="Amount Change" name="type"
+                        context="{'group_by':'amount_change'}" />
+                </group>
+            </search>
+
+        </field>
+    </record>
+
+    <record id="legal_contract_amendment_action" model="ir.actions.act_window">
+        <field name="name">Amendments</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">legal.contract.amendment</field>
+        <field name="view_mode">search,tree,form</field>
+        <field name="context">{'search_default_group_by_department_id': 1,
+            'search_default_contract_id': [active_id], 'default_contract_id': active_id}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face"> No amendment found. Let's create one! </p>
+        </field>
+    </record>
+
+    <record id="legal_contract_amendment_list_action" model="ir.actions.act_window">
+        <field name="name">Amendments</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">legal.contract.amendment</field>
+        <field name="view_mode">tree,form,search</field>
+        <field name="context">{'search_default_group_by_department_id': 1, 'create': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face"> No amendment found. Let's create one! </p>
+        </field>
+    </record>
+</odoo>

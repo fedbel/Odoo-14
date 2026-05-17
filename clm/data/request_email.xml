@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="email_template_contract_request" model="mail.template">
+            <field name="name">Contract Request Approval</field>
+            <field name="model_id" ref="model_contract_request"/>
+            <field name="subject">Contract Request Approval - ${object.order_number}</field>
+            <field name="body_html">
+                <![CDATA[
+                    <div style="font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; ">
+                        <p>Dear the General Manager,</p>
+                        <p>The following contract request requires your approval:</p>
+                        <p>
+                            <ul>
+                                <li>Title : <strong>${object.contract_title}</strong> </li>
+                                <li>Requesting Structure : <strong>${object.department_id.name}</strong></li>
+                                <li>Contracting Party : <strong>${object.contracting_party_id.name}</strong></li>
+                                <li>Amount : <strong>${object.contract_amount}</strong></li>
+                                <li>Payment Terms : <strong>${object.payment_terms}</strong></li>
+                                <li>Payment Period : <strong>${object.payment_period} days</strong></li>
+                                <li>Purpose : <strong>${object.contract_purpose}</strong></li>
+                                <li>Contract Period : <strong>${object.contract_period} ${object.period_unit}</strong></li>
+                            </ul>
+                        
+                        </p>
+                        <p>Please click one of the following buttons to approve, reject or view the request :</p>
+                        
+                        <div style="text-align: center; margin: 16px 0px 16px 0px;">
+                            <a href="${object.get_approval_url()}"
+                            style=" text-align: center; display: inline-block; padding: 10px 20px; background-color: #875A7B; color: #FFFFFF; text-decoration: none; border: 1px solid #875A7B; border-radius: 5px;">Approve</a>
+                            <a href="${object.get_rejection_url()}"
+                            style=" text-align: center; display: inline-block; padding: 10px 20px; background-color: #875A7B; color: #FFFFFF; text-decoration: none; border: 1px solid #875A7B; border-radius: 5px;">Reject</a>
+                            <a href="${object.get_request_url()}" 
+                            style=" text-align: center; display: inline-block; padding: 10px 20px; background-color: #875A7B; color: #FFFFFF; text-decoration: none; border: 1px solid #875A7B; border-radius: 5px">View</a>
+                        </div>
+                        
+                    </div>
+                ]]>
+            </field>
+        </record>
+
+        <record id="email_template_amendment_request" model="mail.template">
+            <field name="name">Contract Amendment Approval</field>
+            <field name="model_id" ref="model_amendment_request"/>
+            <field name="subject">Amendment Request Approval - ${object.order_number}</field>
+            <field name="body_html">
+                <![CDATA[
+                    <p>Dear the General Manager,</p>
+                    <p>An amendment request for the contract entitled '<strong>${object.contract_id.contract_title}</strong>' requires your approval:</p>
+                    <p>
+                        <ul>
+                            <li>Amendment Title : <strong>${object.amendment_title}</strong> </li>
+                            <li>Requesting Structure : <strong>${object.department_id.name}</strong></li>
+                            <li>Purpose : <strong>${object.amendment_purpose}</strong> </li>
+                            % if object.amount_change:
+                                <li>Contract Amount : <strong>${object.contract_id.contract_amount}</strong></li>
+                                <li>Amendment Amount : <strong>${object.amendment_amount}</strong></li>
+                                <li>Payment Terms : <strong>${object.payment_terms}</strong></li>
+                                <li>Payment Period : <strong>${object.payment_period}</strong></li>
+                            % endif
+                            <li>Start date: <strong>${object.start_date} </strong></li>
+                            <li>End date: <strong>${object.end_date} </strong></li>
+                        </ul>
+                    </p>
+                    <p>Please click one of the following buttons to approve, reject or view the request :</p>
+                    
+                    <div style="text-align: center; margin: 16px 0px 16px 0px;">
+                        <a href="${object.get_approval_url()}"
+                        style=" text-align: center; display: inline-block; padding: 10px 20px; background-color: #875A7B; color: #FFFFFF; text-decoration: none; border: 1px solid #875A7B; border-radius: 5px;">Approve</a>
+                        <a href="${object.get_rejection_url()}"
+                        style=" text-align: center; display: inline-block; padding: 10px 20px; background-color: #875A7B; color: #FFFFFF; text-decoration: none; border: 1px solid #875A7B; border-radius: 5px;">Reject</a>
+                        <a href="${object.get_request_url()}" 
+                        style=" text-align: center; display: inline-block; padding: 10px 20px; background-color: #875A7B; color: #FFFFFF; text-decoration: none; border: 1px solid #875A7B; border-radius: 5px">View</a>
+                    </div>
+                ]]>
+            </field>
+        </record>
+        
+        <record id="email_template_contract_cancellation_warning" model="mail.template">
+            <field name="name">Contract Cancellation Warning</field>
+            <field name="model_id" ref="model_legal_contract"/>
+            <field name="subject">Contract Cancellation Warning - ${object.order_number}</field>
+            <field name="body_html">
+                <![CDATA[
+                    <div style="font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; ">
+                        <p>Dear all,</p>
+                        <p>This is a reminder that your contract titled <strong>${object.contract_title}</strong> was validated on <strong>${object.contract_validation_date}</strong> and is awaiting further action.</p>
+                        <p>If no action is taken by <strong>${object.contract_cancellation_date}</strong>, the contract will be automatically cancelled.</p>
+                        <p>
+                            <a href="${object.env['ir.config_parameter'].sudo().get_param('web.base.url')}/web#id=${object.id}&amp;model=${object._name}" style="
+                                display: inline-block;
+                                background-color: #875a7b;
+                                color: #fff;
+                                padding: 8px 16px 8px 16px;
+                                text-decoration: none;
+                                border-radius: 5px;
+                                font-weight: bold;">
+                                View Contract
+                            </a>
+                        </p>
+                        <p>Best regards.</p>
+                    </div>
+                ]]>
+            </field>
+        </record>
+
+        <record id="email_template_contract_notice_date" model="mail.template">
+            <field name="name">Contract Expiry Notice</field>
+            <field name="model_id" ref="model_legal_contract"/>
+            <field name="subject">Contract Expiry Notice - ${object.order_number}</field>
+            <field name="body_html">
+                <![CDATA[
+                <div style="font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; ">
+                    <p>Dear all,</p>
+                    <p>Please note that <strong>${object.notice_period}</strong> days left before the expiry date of the contract n° <strong>${object.order_number}</strong>.</p>
+                    <p>
+                        <a href="${object.env['ir.config_parameter'].sudo().get_param('web.base.url')}/web#id=${object.id}&amp;model=${object._name}&amp;view_type=form&amp;menu_id=${object.env.ref('clm.menu_contract_management_root').id}" style="
+                            display: inline-block;
+                            background-color: #875a7b;
+                            color: #fff;
+                            padding: 8px 16px 8px 16px;
+                            text-decoration: none;
+                            border-radius: 5px;
+                            font-weight: bold;">
+                            View Contract
+                        </a>
+                    </p>
+                    <p>Best regards.</p>
+                </div>
+                ]]>
+            </field>
+        </record>
+
+        <record id="email_template_contract_review_ending" model="mail.template">
+            <field name="name">Contract Review Period Ending Soon</field>
+            <field name="model_id" ref="model_legal_contract"/>
+            <field name="subject">Contract Review Period Ending Soon - ${object.order_number}</field>
+            <field name="body_html">
+                <![CDATA[
+                <div style="font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; ">
+                    <p>Dear all,</p>
+                    <p>We would like to remind you that the review period for the contract referenced below will conclude tomorrow:</p>
+                    <p>
+                        <ul>
+                            <li>Title : <strong>${object.contract_title}</strong> </li>
+                            <li>Reference : <strong>${object.order_number}</strong> </li>
+                            <li>Requesting Structure : <strong>${object.department_id.name}</strong></li>
+                            <li>Contracting Party : <strong>${object.partner_id.name}</strong></li>
+                            <li>Review Period : <strong>${object.review_period} day(s)</strong></li>
+                            <li>Review End Date : <strong>${object.review_end_date or ''}</strong></li>
+                        </ul>
+                        <a href="${object.env['ir.config_parameter'].sudo().get_param('web.base.url')}/web#id=${object.id}&amp;model=${object._name}&amp;view_type=form&amp;menu_id=${object.env.ref('clm.menu_contract_management_root').id}" style="
+                                    display: inline-block;
+                                    background-color: #875a7b;
+                                    color: #fff;
+                                    padding: 8px 16px 8px 16px;
+                                    text-decoration: none;
+                                    border-radius: 5px;
+                                    font-weight: bold;">
+                                    View Contract
+                                </a>
+                    </p>
+                    <p><b>Please note that if the contract is not reviewed by the mentionned date, it will be automatically validated.</b></p>
+                    <p>Best regards,</p>
+                </div>
+                ]]>
+            </field>
+        </record>
+
+        <record id="email_template_contract_request_approval_state" model="mail.template">
+            <field name="name">Contract Request Approval State</field>
+            <field name="model_id" ref="model_contract_request"/>
+            <field name="subject">Contract Request Approval: ${object.order_number}</field>
+            <field name="body_html">
+                <![CDATA[
+                <div style="font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; ">
+                    <p>Dear all,</p>
+                    <p>
+                        The contract request <strong>${object.order_number}</strong> is now in <strong>${ctx.get('new_state_name', object.state)}</strong> state, awaiting your approval.
+                    </p>
+                    <p>Kindly review it for further validation.</p>
+                    <p>
+                        <a href="${object.get_request_url()}" style="
+                            display: inline-block;
+                            background-color: #875a7b;
+                            color: #fff;
+                            padding: 8px 16px 8px 16px;
+                            text-decoration: none;
+                            border-radius: 5px;
+                            font-weight: bold;">
+                            View Request
+                        </a>
+                    </p>
+                    <p>Best regards.</p>
+                </div>
+                ]]>
+            </field>
+        </record>
+
+        <record id="email_template_contract_request_new" model="mail.template">
+            <field name="name">New Contract Request</field>
+            <field name="model_id" ref="model_contract_request"/>
+            <field name="subject">New Contract Request: ${object.order_number}</field>
+            <field name="body_html">
+                <![CDATA[
+                <div style="font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; ">
+                    <p>Dear all,</p>
+                    <p>A new <strong>contract request</strong> has been created and assigned to your structure.</p>
+                    <p>
+                        <strong>Contract request reference:</strong> ${object.order_number}<br/>
+                    </p>
+                    <p>Kindly review it for further validation.</p>
+                    <p>
+                        <a href="${object.get_request_url()}" style="
+                            display: inline-block;
+                            background-color: #875a7b;
+                            color: #fff;
+                            padding: 8px 16px 8px 16px;
+                            text-decoration: none;
+                            border-radius: 5px;
+                            font-weight: bold;">
+                            View Request
+                        </a>
+                    </p>
+                    <p>Best regards.</p>
+                </div>
+                ]]>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+    <data>
+        <record id="view_contract_version_tree" model="ir.ui.view">
+            <field name="name">legal.contract.version.tree</field>
+            <field name="model">legal.contract.version</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name" />
+                    <field name="version_number" />
+                    <field name="contract_id" />
+                    <field name="priority" widget="priority" optional="show" readonly="1" />
+                    <field name="user_id" />
+                    <field name="change_date" />
+
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_contract_version_form" model="ir.ui.view">
+            <field name="name">legal.contract.version.form</field>
+            <field name="model">legal.contract.version</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <field name="state" widget="statusbar" clickable="false" />
+                    </header>
+
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1" />
+                            </h1>
+                            
+                        </div>
+                       
+                        <!-- VERSION INFO -->
+                        <group string="Version Information">
+                            <group>
+                                <field name="contract_id" readonly="1" />
+                                <field name="version_number" readonly="1" />
+                                <field name="change_date" readonly="1" />
+                                <field name="priority" readonly="1" />
+                            </group>
+
+                            <group>
+                                <field name="company_id" readonly="1" />
+                                <field name="department_id" readonly="1" />
+                                <field name="user_id" readonly="1" />
+                            </group>
+                        </group>
+
+                        <!-- GENERAL INFORMATION -->
+                        <group string="General Information">
+                            <group>
+                                <field name="order_number" readonly="1" />
+                                <field name="contract_type" readonly="1" />
+                                <field name="is_external" readonly="1" />
+                            </group>
+                            
+                            <group>
+                                <field name="partner_id" readonly="1" />
+                                <field name="template_id" readonly="1" />
+                               
+                            </group>
+                        </group>
+
+                        <!-- FINANCIAL INFORMATION -->
+                        <group string="Financial Information">
+                            <group>
+                                <field name="pricing_type" readonly="1" />
+                                <field name="contract_amount" readonly="1" attrs="{'invisible': [('pricing_type', '!=', 'fixed')]}"/>
+                                <field name="vat" readonly="1" attrs="{'invisible': [('pricing_type', '!=', 'fixed')]}"/>
+                                <field name="uom_id" readonly="1" attrs="{'invisible': [('pricing_type', '!=', 'unit')]}"/>
+                                <field name="quantity" readonly="1" attrs="{'invisible': [('pricing_type', '!=', 'unit')]}"/>
+                            </group>
+                            
+                            <group>
+                                <field name="currency_id" readonly="1" />
+                                <field name="amount_ttc" readonly="1" attrs="{'invisible': [('pricing_type', '!=', 'fixed')]}"/>
+                                <field name="current_amount" readonly="1" />
+                                <field name="unit_price" readonly="1" attrs="{'invisible': [('pricing_type', '!=', 'unit')]}"/>
+                            </group>
+                        </group>
+
+                        <!-- PERCENTAGE / SERVICE -->
+                        <group string="Percentage / Service Details" attrs="{'invisible': [('pricing_type', '!=', 'percentage')]}">
+                            <group>
+                                <field name="percentage_rate" readonly="1" />
+                            </group>
+                            
+                            <group>
+                                <field name="percentage_base" readonly="1" />
+                               
+
+                            </group>
+                        </group>
+
+                        <!-- PAYMENT TERMS -->
+                        <group string="Payment Terms">
+                            <group>
+                                <field name="payment_terms" readonly="1" />
+                                <field name="payment_period" readonly="1" />
+                            </group>
+
+                            <group>
+                                <field name="review_period" readonly="1" />
+                            </group>
+                        </group>
+
+                        <!-- CONTRACT DURATION -->
+                        <group string="Contract Duration">
+                            <group>
+                                <field name="start_date" readonly="1" />
+                                <field name="expiry_date" readonly="1" />
+                                <field name="effective_date" readonly="1" />
+                                <field name="end_date" readonly="1" />
+                            </group>
+
+                            <group>
+                                <div class="o_td_label">
+                                    <label for="contract_period" string="Contract Period" style="font-weight:bold;" />
+                                </div>
+                                <div class="d-flex">
+                                    <field name="contract_period" readonly="1" />
+                                    <span class="o_form_label mx-3"> - </span>
+                                    <field name="period_unit" readonly="1"/>
+                                </div>
+                                <field name="notice_period" readonly="1" />
+                                <field name="notice_date" readonly="1" />
+                                 <field name="service_base" readonly="1" attrs="{'invisible': [('pricing_type', '!=', 'service')]}"/>
+                            </group>
+                        </group>
+
+                        <!-- ANNEXES -->
+                        <notebook>
+
+                            <page string="Annexes">
+                                <field name="annex_ids" string="Annexes" widget="many2many_tags" readonly="1"/>
+                                <field name="annex_provided" string="Annexes Provided" readonly="1"/>
+                            </page>
+
+                            <page string="Amendments">
+                                <field name="amendment_ids" readonly="1">
+                                    <tree>
+                                        <field name="amendment_title" />
+                                        <field name="state" />
+                                        <field name="effective_date" />
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <page string="Observations">
+                                <group>
+                                    <field name="contract_situation" readonly="1" />
+                                    <field name="contract_observation" readonly="1"/>
+                                </group>
+                            </page>
+
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+
+                    <!-- <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" />
+                        <field name="activity_ids" />
+                        <field name="message_ids" widget="mail_thread" />
+                    </div> -->
+                </form>
+            </field>
+        </record>
+
+        <record id="legal_contract_version_window" model="ir.actions.act_window">
+            <field name="name">Contract Version</field>
+            <field name="res_model">legal.contract.version</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

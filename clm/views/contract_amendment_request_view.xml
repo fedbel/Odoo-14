@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--Main FORM view-->
+    <record id="amendment_request_form_view" model="ir.ui.view">
+        <field name="name">amendment.request.form.view</field>
+        <field name="model">amendment.request</field>
+        <field name="arch" type="xml">
+            <form sample="1">
+                <header>
+                    <field name="state" widget="statusbar" clickable="True" />
+
+                    <button string="Confirm" name="action_amendment_request_structure" type="object"
+                        states="draft"
+                        class="oe_highlight" />
+
+                    <button string="Approve" name="action_approve_request_draft" type="object"
+                        states="draft"
+                        class="oe_highlight"
+                        groups="clm.group_legal_manager,clm.group_admin_user" />
+
+                    <button string="Confirm" name="action_amendment_request_legal" type='object'
+                        states="structure" class="oe_highlight" />
+
+                    <button string="Confirm" name="action_amendment_request_finance" type="object"
+                        states="legal" class="oe_highlight" />
+
+                    <button string="Approve" name="action_amendment_request_approve" type="object"
+                        class="oe_highlight" states="finance" />
+
+                    <button string="Create Amendment" name="action_create_amendment" type="object"
+                        states="approved"
+                        groups="clm.group_legal_manager,clm.group_admin_user"
+                        class="oe_highlight" />
+
+                    <button string="View Amendment" name="action_view_contract" type="object"
+                        states="approved"
+                        groups="clm.group_department_user,clm.group_department_manager,clm.group_finance_manager,clm.group_general_manager"
+                        class="oe_highlight" />
+
+                    <button string="Set To Draft" name="action_amendment_request_draft"
+                        type="object" states="rejected"
+                        groups="clm.group_legal_manager,clm.group_admin_user" />
+
+                    <button string="Reject" name="action_amendment_request_reject" type="object"
+                        states="draft,structure,legal,finance"
+                        groups="clm.group_department_manager,clm.group_legal_manager,clm.group_finance_manager,clm.group_general_manager,clm.group_admin_user" />
+
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Rejected" bg_color="bg-danger"
+                        attrs="{'invisible': [('state', '!=', 'rejected')]}" />
+                    <widget name="web_ribbon" title="Approved" bg_color="bg-success"
+                        attrs="{'invisible': [('state', '!=', 'approved')]}" />
+                    <field name="active" invisible="1" />
+                    <div class="oe_title">
+                        <h1 class="mt0">
+                            <field name="order_number" readonly="1" />
+                        </h1>
+                    </div>
+                    <group name="main">
+                        <group>
+                            <field name="user_id" invisible="1" />
+                            <field name="allowed_user_ids" invisible="1" />
+                            <field name="department_id"
+                                options="{'no_create': True, 'no_open': True}"
+                                attrs="{'readonly':[('state','in', ['structure','legal','finance','approved'])]}" />
+                            <field name="request_date" invisible="1" />
+                            <field name="contract_id" options="{'no_create': True, 'no_edit': True}"
+                                domain="[('department_id', '=', department_id),('state', '=', 'active')]"
+                                attrs="{'readonly':[('state','in', ['structure','legal','finance','approved'])]}" />
+
+                            <field name="start_date"
+                                attrs="{'readonly':[('state','in', ['structure','legal','finance','approved'])]}" />
+                            <field name="exceeds_threshold" />
+
+                        </group>
+                        <group>
+                            <field name="partner_id"
+                                attrs="{'readonly':[('state','in', ['structure','legal','finance','approved'])]}" />
+                            <field name="amendment_title"
+                                attrs="{'readonly':[('state','in', ['structure','legal','finance','approved'])]}" />
+
+                            <field name="end_date"
+                                attrs="{'readonly':[('state','in', ['structure','legal','finance','approved'])]}" />
+
+
+                            <field name="amendment_percentage"
+                                attrs="{'invisible': [('exceeds_threshold', '=', False)]}" />
+                            <field name="is_regulatory_requirement" invisible="1"
+                                attrs="{'readonly':[('state','in', ['structure','legal','finance','approved'])]}" />
+                        </group>
+                    </group>
+
+                    <group name="financial_details" string="Modification">
+                        <group>
+                            <field name="extension"
+                                attrs="{'readonly':[('state','in', ['structure','legal','finance','approved'])]}" />
+
+                            <field name="amendment_amount" widget="monetary"
+                                options="{'currency_field': 'currency_id'}"
+                                attrs="{'invisible': [('amount_change', '=', False), ('extension', '=', False)],'required': ['|', ('amount_change', '!=', False), ('extension', '!=', False)], 'readonly':[('state','in', ['structure','legal','finance','approved'])]}" />
+                            <field name="payment_terms"
+                                attrs="{'invisible': [('amount_change', '=', False), ('extension', '=', False)], 'required': ['|', ('amount_change', '!=', False), ('extension', '!=', False)], 'readonly':[('state','in', ['structure','legal','finance','approved'])]}" />
+
+                        </group>
+
+                        <group>
+                            <field name="amount_change"
+                                attrs="{'readonly':[('state','in', ['structure','legal','finance','approved'])]}" />
+                            <field name="currency_id" options="{'no_create': True, 'no_open': True}"
+                                attrs="{'invisible': [('amount_change', '=', False), ('extension', '=', False)], 'readonly':[('state','in', ['structure','legal','finance','approved'])]}" />
+
+                            <label for="payment_period"
+                                attrs="{'invisible': [('amount_change', '=', False), ('extension', '=', False)]}" />
+                            <div
+                                attrs="{'invisible': [('amount_change', '=', False), ('extension', '=', False)]}">
+                                <field name="payment_period" style="max-width: 90%"
+                                    attrs="{'required': ['|', ('amount_change', '!=', False), ('extension', '!=', False)], 'readonly':[('state','in', ['structure','legal','finance','approved'])]}" />
+                                <span> days</span>
+                            </div>
+
+                        </group>
+                    </group>
+                    <group>
+                        <field name="amendment_purpose"
+                            attrs="{'readonly':[('state','in', ['structure','legal','finance','approved'])]}" />
+                    </group>
+                    <notebook>
+                        <page name="evaluation" string="Partner Evaluation">
+                            <group>
+                                <field name="supplier_evaluation" nolabel="1"
+                                    placeholder="Performance Evaluation"
+                                    attrs="{'readonly':[('state','in', ['structure','legal','finance','approved'])]}" />
+                            </group>
+
+                        </page>
+                        <page name="notes" string="Notes">
+                            <group>
+                                <field name="observation" nolabel="1" placeholder="Notes"
+                                    attrs="{'readonly':[('state','=', 'approved')]}" />
+                            </group>
+
+                        </page>
+
+                        <page name="legacy_doc" string="Legacy"
+                            groups="clm.group_legal_manager,clm.group_admin_user"
+                        >
+                            <group>
+                                <group>
+                                    <field name="is_legacy" widget="boolean_toggle"
+                                        attrs="{'readonly':[('state','!=', 'draft')]}" />
+                                    <field name="request_date"
+                                        attrs="{'readonly':[('state','!=', 'draft')], 'invisible':['|',('is_legacy','=', False),('state', '!=', 'draft')]}" />
+
+                                </group>
+                                <group>
+                                    <field name="legacy_reference"
+                                        attrs="{'readonly':[('state','!=', 'draft')],'invisible':[('is_legacy','=', False)]}" />
+
+                                </group>
+                            </group>
+                            <group name="validation_dates" string="Validation Dates"
+                                attrs="{'invisible':['|',('is_legacy','=', False),('state', '!=', 'draft')]}">
+                                <group>
+                                    <field name="structure_sign_date"
+                                        attrs="{'invisible':[('state','!=', 'draft')]}" />
+                                    <field name="dg_sign_date"
+                                        attrs="{'invisible':[('state','!=', 'draft')]}" />
+
+                                </group>
+
+                                <group>
+                                    <field name="legal_sign_date"
+                                        attrs="{'invisible':[('state','!=', 'draft')]}" />
+
+                                    <field name="finance_sign_date"
+                                        attrs="{'invisible':[('state','!=', 'draft')]}" />
+
+                                </group>
+                            </group>
+
+                        </page>
+
+                        <page name="refuse_reason" string="Refuse Reason"
+                            attrs="{'invisible': [('state', '!=', 'rejected')]}">
+                            <group name="refuse_reason" string=" Reason">
+                                <group>
+                                    <field name="refuse_reason_id" />
+                                </group>
+                            </group>
+
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" />
+                    <field name="activity_ids" />
+                    <field name="message_ids" widget="mail_thread" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree view -->
+    <record id="amendment_request_tree_view" model="ir.ui.view">
+        <field name="name">amendment.request.tree.view</field>
+        <field name="model">amendment.request</field>
+        <field name="arch" type="xml">
+            <tree sample="1">
+                <field name="order_number" decoration-bf="1" />
+                <field name="request_date" />
+                <field name="department_id" />
+                <field name="contract_id" />
+                <field name="amendment_title" />
+                <field name="state" widget="badge" decoration-success="state == 'approved'"
+                    decoration-info="state == 'draft'" decoration-danger="state == 'rejected'" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- kanban view -->
+    <record id="amendment_request_kanban_view" model="ir.ui.view">
+        <field name="name">amendment.request.kanban.view</field>
+        <field name="model">amendment.request</field>
+        <field name="arch" type="xml">
+            <kanban class="" default_group_by="state" records_draggable="true" quick_create="false"
+                sample="1">
+                <field name="state" />
+                <field name="department_id" />
+                <field name="contract_id" />
+                <field name="request_date" />
+                <field name="amendment_title" />
+                <progressbar field="state"
+                    colors='{"draft": "muted", "structure": "info", "legal": "primary", "finance": "warning", "dg": "dark", "approved": "success",
+                                    "rejected": "danger" }' />
+
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_content oe_kanban_global_click"
+                            style="margin-bottom: 10px;">
+                            <div class="row">
+                                <div class="col-10">
+                                    <strong>
+                                        <field name="department_id" />
+                                    </strong>
+                                </div>
+                                <div class="col-2">
+                                    <span class="float-right badge badge-secondary">
+                                        <field name="request_date" />
+                                    </span>
+                                </div>
+                                <div class="col-12">
+                                    <field name="contract_id" />
+                                </div>
+                                <div class="col-12">
+                                    <field name="amendment_title" />
+                                </div>
+                            </div>
+                            <div class="text-right text-muted small" title="Requesting User">
+                                <i class="fa fa-user-circle me-1"></i>
+                                <field name="user_id" />
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="amendment_request_search_view" model="ir.ui.view">
+        <field name="name">amendment.request.search.view</field>
+        <field name="model">amendment.request</field>
+        <field name="arch" type="xml">
+            <search>
+
+                <field name="order_number" filter_domain="[('order_number', 'ilike', self)]" />
+                <field name="amendment_title" />
+                <field name="contract_id" />
+                <field name="department_id" />
+                <group expand="0" string="Group By">
+                    <filter string="State" name="group_amendment_state"
+                        context="{'group_by':'state'}" />
+                    <filter string="Structure" name="group_amendment_department"
+                        context="{'group_by':'department_id'}" />
+                    <filter string="Payment Period" name="group_payment_period"
+                        context="{'group_by':'payment_period'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="amendment_request_graph_view" model="ir.ui.view">
+        <field name="name">amendment.request.graph.view</field>
+        <field name="model">amendment.request</field>
+        <field name="arch" type="xml">
+            <graph string="Amendment Requests">
+                <field name="amendment_title" />
+                <field name="amendment_amount" type="measure" />
+                <field name="request_date" type="row" />
+            </graph>
+        </field>
+    </record>
+
+    <record id="amendment_request_pivot_view" model="ir.ui.view">
+        <field name="name">amendment.request.pivot.view</field>
+        <field name="model">amendment.request</field>
+        <field name="arch" type="xml">
+            <pivot string="Amendment Requests">
+                <field name="state" type="row" />
+                <field name="amendment_amount" type="measure" />
+                <field name="request_date" type="col" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="contract_amendment_request_action" model="ir.actions.act_window">
+        <field name="name">Amendment Request</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">amendment.request</field>
+        <field name="view_mode">search,tree,form</field>
+        <field name="context">{'search_default_group_by_department_id': 1,
+            'search_default_contract_id': [active_id], 'default_contract_id': active_id}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face"> No amendment request found. Let's create one! </p>
+        </field>
+    </record>
+
+    <record id="action_amendment_request" model="ir.actions.act_window">
+        <field name="name">Amendment Request</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">amendment.request</field>
+        <field name="context">{'search_default_group_amendment_state':1}</field>
+        <field name="view_mode">kanban,tree,form,search,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face"> No amendment request found. Let's create one! </p>
+        </field>
+    </record>
+
+
+</odoo>
